@@ -1,0 +1,94 @@
+:root {
+    --yellow: #ffd90f;
+    --blue: #007dc3;
+    --dark: #333;
+    --light: #f4f4f4;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light);
+    margin: 0;
+    color: var(--dark);
+}
+
+header {
+    background-color: var(--yellow);
+    padding: 1rem;
+    text-align: center;
+    border-bottom: 4px solid var(--dark);
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    border: 2px solid #ddd;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    background-color: #eee;
+}
+
+.card-info {
+    padding: 15px;
+}
+
+.card-info h2 {
+    margin: 0 0 10px;
+    font-size: 1.4rem;
+    color: var(--blue);
+}
+
+.card-info p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+}
+
+.status {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    background: #e0e0e0;
+}
+
+.loading {
+    text-align: center;
+    grid-column: 1 / -1;
+    font-size: 1.2rem;
+}
+
+/* Clases dinámicas según el estado */
+.card.alive {
+    background-color: #d4edda; /* Verde claro */
+    border-color: #c3e6cb;
+}
+
+.card.deceased {
+    background-color: #f8d7da; /* Rojo claro */
+    border-color: #f5c6cb;
+}
+
+/* Estilo para que el texto de las etiquetas resalte mejor */
+.card.alive .status { background: #28a745; color: white; }
+.card.deceased .status { background: #dc3545; color: white; }
